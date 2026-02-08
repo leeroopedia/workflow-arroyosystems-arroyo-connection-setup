@@ -1,0 +1,20 @@
+# Server-Sent Events (SSE) Source Connection Configuration
+#
+# This configuration sets up an SSE source that reads real-time events
+# from an HTTP endpoint. SSE connectors do not require connection profiles
+# since all configuration is inline.
+
+connector:
+  type: sse
+
+# No profile needed for SSE connector
+
+schema:
+  format: raw_string
+
+table:
+  name: live_events
+  config:
+    endpoint: "https://stream.example.com/events"
+    headers: ""
+    events: ""

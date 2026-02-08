@@ -1,0 +1,53 @@
+# Kafka Source Connection Configuration
+#
+# This configuration sets up a Kafka source connection that reads
+# JSON-formatted messages from a topic and makes them available
+# as a SQL table in Arroyo pipelines.
+
+connector:
+  type: kafka
+
+profile:
+  name: my-kafka-cluster
+  config:
+    bootstrap_servers: "localhost:9092"
+    # Authentication options (uncomment as needed):
+    # authentication:
+    #   type: sasl_plain
+    #   username: "user"
+    #   password: "password"
+    # schema_registry:
+    #   type: confluent_schema_registry
+    #   endpoint: "http://localhost:8081"
+    #   api_key: null
+    #   api_secret: null
+
+schema:
+  format: json
+  timestamp_format: rfc3339
+  confluent_schema_registry: false
+  definition:
+    json_schema: |
+      {
+        "type": "object",
+        "properties": {
+          "user_id": {"type": "string"},
+          "event_type": {"type": "string"},
+          "timestamp": {"type": "string", "format": "date-time"},
+          "payload": {
+            "type": "object",
+            "properties": {
+              "page": {"type": "string"},
+              "duration_ms": {"type": "integer"}
+            }
+          }
+        }
+      }
+
+table:
+  name: user_events
+  config:
+    topic: "user-events"
+    type:
+      source:
+        offset: latest

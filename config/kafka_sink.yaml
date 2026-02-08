@@ -1,0 +1,23 @@
+# Kafka Sink Connection Configuration
+#
+# This configuration sets up a Kafka sink connection for writing
+# processed data back to a Kafka topic from SQL INSERT INTO statements.
+
+connector:
+  type: kafka
+
+profile:
+  name: my-kafka-cluster-sink
+  config:
+    bootstrap_servers: "localhost:9092"
+
+schema:
+  format: json
+  timestamp_format: rfc3339
+
+table:
+  name: processed_events
+  config:
+    topic: "processed-events"
+    type:
+      sink: {}
